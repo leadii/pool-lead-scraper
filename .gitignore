@@ -1,0 +1,7 @@
+venv/
+images/
+*.json
+*.csv
+*.png
+__pycache__/
+.env
