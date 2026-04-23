@@ -1,0 +1,63 @@
+POOL LEAD SCRAPER - DEVELOPER INSTRUCTIONS
+===========================================
+
+Repo: https://github.com/leadii/pool-lead-scraper
+
+WHAT IT DOES
+------------
+Scrapes sold properties with pools from realestate.com.au, uses Claude vision
+to identify which listing photos show pools, outputs CSV ready for Google Sheets.
+
+
+SETUP
+-----
+1. Clone the repo
+   git clone https://github.com/leadii/pool-lead-scraper.git
+   cd pool-lead-scraper
+
+2. Create Python virtual environment
+   python3 -m venv venv
+   source venv/bin/activate
+
+3. Install dependencies
+   pip install -r requirements.txt
+
+4. Set Anthropic API key (see below for how to get one)
+   export ANTHROPIC_API_KEY=sk-ant-xxxxx
+
+
+RUNNING THE SCRAPER
+-------------------
+1. Run Apify actor "memo23/realestate-au-listings" with a search URL like:
+   https://www.realestate.com.au/sold/in-brisbane+-+greater+region,+qld/list-1?propertyType=house&misc=pool&minPrice=1000000
+
+2. Save the Apify output as listings_clean.json in this folder
+
+3. Run the processor:
+   python process_pools.py
+
+4. Output will be in pool_leads_final.csv
+
+
+HOW TO GET AN ANTHROPIC API KEY
+-------------------------------
+1. Go to console.anthropic.com
+2. Sign up or log in
+3. Click "API Keys" in the left sidebar
+4. Click "Create Key"
+5. Copy the key (starts with sk-ant-)
+6. Add credits: Go to "Plans & Billing" and add payment method
+
+Cost: Roughly $0.01-0.02 per listing (uses Claude vision to check images)
+
+
+TIPS
+----
+- Use propertyType=house to exclude apartments (they have building pools not shown in photos)
+- Higher price brackets ($1.5M+) tend to have more houses with visible backyard pools
+- The script downloads images locally then sends them to Claude for analysis
+
+
+QUESTIONS?
+----------
+Contact Michelle at Leadii
